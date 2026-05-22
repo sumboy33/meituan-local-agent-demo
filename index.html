@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>本地探索：周末闲时活动规划 Agent</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Meituan Local Life Agent Demo</p>
+            <h1>本地探索活动规划助手</h1>
+          </div>
+          <div class="status-pill">Mock API 已连接</div>
+        </header>
+
+        <section class="input-panel">
+          <div class="prompt-row">
+            <textarea
+              id="goalInput"
+              rows="4"
+              placeholder="输入一句自然语言目标，例如：今天下午星空，想和老婆孩子出去玩几个小时，别离家太远。"
+            ></textarea>
+            <button id="planButton">生成方案</button>
+          </div>
+          <div class="profile-grid" aria-label="用户上下文">
+            <label>
+              所在地
+              <select id="locationInput">
+                <option value="望京">望京</option>
+                <option value="五道口">五道口</option>
+                <option value="国贸">国贸</option>
+              </select>
+            </label>
+            <label>
+              常去偏好
+              <select id="habitInput">
+                <option value="室内优先、少排队、轻食">室内优先、少排队、轻食</option>
+                <option value="拍照打卡、氛围感、可小酌">拍照打卡、氛围感、可小酌</option>
+                <option value="特色小吃、热闹商圈、预算友好">特色小吃、热闹商圈、预算友好</option>
+              </select>
+            </label>
+            <label>
+              预算
+              <select id="budgetInput">
+                <option value="500">500 元内</option>
+                <option value="800">800 元内</option>
+                <option value="1200">1200 元内</option>
+              </select>
+            </label>
+          </div>
+          <div class="examples" aria-label="示例目标">
+            <button class="example-btn" data-example="今天下午星空，想和老婆孩子出去玩几个小时，孩子5岁，老婆最近在减肥，别离家太远，帮我安排一下。">
+              家庭亲子
+            </button>
+            <button class="example-btn" data-example="周六下午想和3个朋友出去聚一聚，2个男生2个女生，想吃点有特色的，再安排一个轻松好玩的活动，预算别太夸张。">
+              朋友小聚
+            </button>
+            <button class="example-btn" data-example="今天是纪念日，想和对象下午到晚上安排4到5小时，想要浪漫一点，可以有晚餐、鲜花和一个适合拍照的地方。">
+              情侣纪念日
+            </button>
+          </div>
+        </section>
+
+        <section class="main-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>Agent 解析</h2>
+              <span id="scenarioTag">等待输入</span>
+            </div>
+            <div id="intentView" class="intent-grid empty-state">
+              输入目标后，将在这里展示人群、时长、偏好与约束。
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>工具调用链路</h2>
+              <span>Planning Trace</span>
+            </div>
+            <ol id="toolTrace" class="trace-list empty-state">
+              等待 Agent 调用 Mock API。
+            </ol>
+          </article>
+
+          <article class="panel itinerary-panel">
+            <div class="panel-heading">
+              <h2>可执行方案</h2>
+              <span id="durationTag">4-6 小时</span>
+            </div>
+            <div id="itineraryView" class="empty-state">
+              方案会覆盖出发、活动、用餐、附加动作和确认话术。
+            </div>
+          </article>
+
+          <article class="panel actions-panel">
+            <div class="panel-heading">
+              <h2>执行与付款确认</h2>
+              <span>Human-in-the-loop</span>
+            </div>
+            <div id="actionsView" class="empty-state">
+              产生付款前，系统会汇总金额并等待用户确认。
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>动态运行状态</h2>
+              <span id="runStateTag">Idle</span>
+            </div>
+            <div id="runtimeView" class="runtime-list empty-state">
+              生成方案时，这里会逐步展示解析、检索、重排、确认等运行状态。
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
